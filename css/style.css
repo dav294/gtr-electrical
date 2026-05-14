@@ -183,6 +183,8 @@ nav#navbar.scrolled {
   height: 44px;
   width: auto;
   object-fit: contain;
+  /* Make logo white on dark nav */
+  filter: brightness(0) invert(1);
 }
 
 .logo-text {
@@ -271,22 +273,23 @@ nav#navbar.scrolled {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--black);
+  /* Drop hero.jpg into assets/images/ and it appears here */
+  background-image: url('../assets/images/hero.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  /* Fallback gradient if no image yet */
+  background-color: #0d0d0d;
   overflow: hidden;
-}
-
-#hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 60%, rgba(8,8,8,0.2) 0%, rgba(8,8,8,0.65) 100%);
+  /* Multi-layer: darkens image, lifts bottom edge for readability */
+  background:
+    linear-gradient(to bottom, rgba(8,8,8,0.55) 0%, rgba(8,8,8,0.15) 40%, rgba(8,8,8,0.7) 100%),
+    linear-gradient(135deg, rgba(255,102,0,0.08) 0%, transparent 55%);
   z-index: 1;
 }
 
@@ -1063,6 +1066,8 @@ footer#footer {
   width: auto;
   object-fit: contain;
   margin-bottom: 1.2rem;
+  /* Invert to white for dark footer background */
+  filter: brightness(0) invert(1);
 }
 
 .footer-logo-text {

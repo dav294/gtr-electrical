@@ -1,7 +1,5 @@
-import { initScene } from './scene.js';
-
 // ── Lenis smooth scroll ───────────────────────────────────────────
-const lenis = new Lenis({ lerp: 0.1 });
+const lenis = new Lenis({ lerp: 0.08, duration: 0.8 });
 
 lenis.on('scroll', ScrollTrigger.update);
 
@@ -10,9 +8,6 @@ gsap.ticker.lagSmoothing(0);
 
 // ── GSAP plugin registration ──────────────────────────────────────
 gsap.registerPlugin(ScrollTrigger);
-
-// ── Three.js hero scene ───────────────────────────────────────────
-initScene();
 
 // ── Nav: scroll state ─────────────────────────────────────────────
 const navbar = document.getElementById('navbar');
