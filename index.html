@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTR Electrical | Dublin's Most Trusted Electricians</title>
+  <meta name="description" content="GTR Electrical – Dublin's award-winning electrician. 25+ years experience, Safe Electric certified, emergency 24/7. Serving Dublin & South Dublin since 1999." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+
+  <!-- Lenis smooth scroll -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Three.js importmap -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ── NAV ──────────────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="assets/logo/logo.png" alt="GTR Electrical"
+          onerror="this.style.display='none';document.getElementById('logo-text').style.display='block'" />
+        <span id="logo-text" class="logo-text" style="display:none">GTR Electrical</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:0863631384" class="btn btn-primary nav-cta">Call Now</a>
+      <button class="nav-toggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="nav-mobile" id="navMobile">
+      <ul>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="tel:0863631384" class="btn btn-primary">Emergency: 086 363 1384</a>
+    </div>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────────────────────────── -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badges">
+        <span class="badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Safe Electric Certified
+        </span>
+        <span class="badge badge-highlight">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          Electrician of the Year 2022
+        </span>
+        <span class="badge">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Fully Insured
+        </span>
+      </div>
+      <h1 class="hero-heading">
+        <span class="line">Dublin's Most</span>
+        <span class="line accent">Trusted Electricians</span>
+      </h1>
+      <p class="hero-sub">
+        25+ years of certified electrical excellence across Dublin &amp; South Dublin.<br />
+        Emergency call-out available 24 hours a day, 7 days a week.
+      </p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary btn-lg">Get a Free Quote</a>
+        <a href="tel:0863631384" class="btn btn-outline btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          086 363 1384
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PROBLEM ───────────────────────────────────────────────────────── -->
+  <section id="problem">
+    <div class="container">
+      <div class="section-label">The Problem</div>
+      <h2 class="section-heading">Electrical Issues That<br /><span class="accent">Can't Be Ignored</span></h2>
+      <p class="section-sub">Faulty wiring doesn't just inconvenience — it puts your home, family, and insurance at serious risk. These are the warning signs you need a certified electrician now.</p>
+      <div class="problem-grid">
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <h3>Outdated Wiring</h3>
+          <p>Older electrical systems are a leading cause of house fires in Ireland. Homes built before 1990 often have wiring critically overdue for inspection and replacement.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Constant Tripping Circuits</h3>
+          <p>Breakers that trip repeatedly signal overloaded circuits, wiring defects, or failing appliances — all problems that worsen and become more dangerous over time.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+          </div>
+          <h3>Soaring Energy Bills</h3>
+          <p>Inefficient lighting and faulty circuits drain electricity silently. Modern LED and smart solutions can cut your lighting energy costs by up to 80%.</p>
+        </div>
+
+        <div class="problem-card">
+          <div class="problem-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <h3>Non-Compliant Installations</h3>
+          <p>Uncertified electrical work voids your home insurance and creates legal liability. All GTR work is Safe Electric certified with full compliance documentation on completion.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SOLUTION BRIDGE ───────────────────────────────────────────────── -->
+  <section id="solution-bridge">
+    <div class="container">
+      <div class="bridge-inner">
+        <div class="bridge-text">
+          <div class="section-label">The Solution</div>
+          <h2>GTR Electrical.<br /><span class="accent">Your Problem, Solved.</span></h2>
+          <p>Since 1999, GTR Electrical has been Dublin's trusted name for electrical work done right — correctly, permanently, and fully compliant with Irish safety regulations. From emergency call-outs to complete rewires, we have you covered.</p>
+          <div class="bridge-points">
+            <div class="bridge-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Safe Electric (RECI) registered contractor
+            </div>
+            <div class="bridge-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Available 24/7 for electrical emergencies
+            </div>
+            <div class="bridge-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Obligation-free quotes — no hidden costs
+            </div>
+            <div class="bridge-point">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Full compliance certification on every job
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+        </div>
+        <div class="bridge-visual">
+          <div class="bolt-wrapper">
+            <svg class="bolt-svg" viewBox="0 0 100 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M62 4L8 108h42L28 196 92 92H50L74 4z" fill="#ff6600"/>
+            </svg>
+            <div class="bolt-ring bolt-ring-1"></div>
+            <div class="bolt-ring bolt-ring-2"></div>
+            <div class="bolt-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── STATS ─────────────────────────────────────────────────────────── -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="count" data-target="25">0</span><span>+</span>
+          </div>
+          <div class="stat-label">Years Experience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24<span class="stat-sep">/</span>7</div>
+          <div class="stat-label">Emergency Call-Out</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">#1</div>
+          <div class="stat-label">Electrician of the Year 2022</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">
+            <span class="count" data-target="100">0</span><span>%</span>
+          </div>
+          <div class="stat-label">Safe Electric Certified</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SERVICES ───────────────────────────────────────────────────────── -->
+  <section id="services">
+    <div class="container">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-heading">Our Electrical Services</h2>
+      <p class="section-sub">From emergency call-outs to full house rewires — GTR handles everything, always certified, always safe.</p>
+
+      <div class="services-grid">
+
+        <div class="service-card service-card--featured">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Emergency Electrician</h3>
+          <p>24/7 emergency call-out across Dublin and South Dublin. Power failures, tripping fuse boards, electrical faults — we respond fast and fix it properly.</p>
+          <span class="service-tag">24/7 Available</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>House Rewiring</h3>
+          <p>Complete or partial rewiring solutions to modernise your home's electrical system and bring it into full compliance with current Irish safety standards.</p>
+          <span class="service-tag">RECI Certified</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          </div>
+          <h3>LED Downlight Installation</h3>
+          <p>Modern, energy-efficient LED lighting for kitchens, living areas, hallways, and outdoors. Save up to 80% on lighting costs. White, chrome, and brass finishes available.</p>
+          <span class="service-tag">80% Energy Savings</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+          </div>
+          <h3>Fuse Board Replacement</h3>
+          <p>Replace your outdated fuse box with a modern consumer unit featuring MCB and RCD protection. Includes a full earthing system upgrade and compliance certificate.</p>
+          <span class="service-tag">Safety Upgrade</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0014 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 01-11.91 4.97"/></svg>
+          </div>
+          <h3>Electric Shower Installation</h3>
+          <p>Professional installation of Triton, Mira, and all major brands. Dedicated electrical circuit, instant hot water, consistent pressure — fitted safely and correctly.</p>
+          <span class="service-tag">All Brands</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Security Lighting &amp; CCTV</h3>
+          <p>PIR motion sensors, dusk-to-dawn photocell systems, and professional CCTV installation. Monitor your property remotely via smartphone, tablet, or PC.</p>
+          <span class="service-tag">Remote Access</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 22V12h6v10"/><path d="M3 9h18"/><line x1="12" y1="3" x2="12" y2="9"/></svg>
+          </div>
+          <h3>Extensions &amp; Attic Conversions</h3>
+          <p>Full electrical fit-out for home extensions and attic conversions. Proper circuit design, capacity planning, and Safe Electric certification on completion.</p>
+          <span class="service-tag">New Builds</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+          </div>
+          <h3>PAT Testing</h3>
+          <p>Portable Appliance Testing for businesses, schools, and rental properties. Barcoded labels, detailed compliance reports, and full documentation provided.</p>
+          <span class="service-tag">Compliance Reports</span>
+        </div>
+
+        <div class="service-card">
+          <div class="service-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <h3>Sockets, Lights &amp; Small Jobs</h3>
+          <p>Socket additions and replacements, light fitting conversions, switch replacements, fire alarm installation, immersion timers, and all small electrical tasks.</p>
+          <span class="service-tag">No Job Too Small</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── WHY GTR ────────────────────────────────────────────────────────── -->
+  <section id="about">
+    <div class="container">
+      <div class="why-inner">
+        <div class="why-left">
+          <div class="section-label">Why GTR</div>
+          <h2 class="section-heading">Why Dublin Chooses<br /><span class="accent">GTR Electrical</span></h2>
+          <p>Founded by Greg Renwick in 1999, GTR Electrical has spent over 25 years building an unrivalled reputation across Dublin. We don't just fix electrical problems — we prevent them.</p>
+          <a href="tel:0863631384" class="btn btn-primary">Speak to Greg Today</a>
+        </div>
+        <div class="why-right">
+
+          <div class="why-item">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+            <div class="why-content">
+              <h4>Award-Winning Quality</h4>
+              <p>Recognised as Electrician of the Year 2022 — industry acknowledgement of consistently exceptional workmanship across every project.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <div class="why-content">
+              <h4>Safe Electric Certified</h4>
+              <p>RECI registered contractor. Every project is completed to the highest Irish electrical safety standards with a full compliance certificate issued on completion.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="why-content">
+              <h4>Rapid Emergency Response</h4>
+              <p>Available 24 hours a day, 7 days a week. We arrive fast and resolve electrical emergencies properly — no temporary fixes, no return visits.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+            </div>
+            <div class="why-content">
+              <h4>Transparent, Honest Pricing</h4>
+              <p>Obligation-free quotes with zero hidden costs. You know exactly what you're paying before we lift a tool — and we stick to it.</p>
+            </div>
+          </div>
+
+          <div class="why-item">
+            <div class="why-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+            </div>
+            <div class="why-content">
+              <h4>25+ Years of Local Expertise</h4>
+              <p>Deep knowledge of Dublin's housing stock, building types, and common electrical challenges. We know the area, and the area knows us.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── TESTIMONIALS ──────────────────────────────────────────────────── -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-label">Customer Reviews</div>
+      <h2 class="section-heading">What Dublin Says<br /><span class="accent">About GTR</span></h2>
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Called GTR for an emergency on a Sunday evening — they had someone with us within the hour. Professional, thorough, and the price was very fair. Couldn't recommend them more highly."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">MK</div>
+            <div>
+              <strong>M. Kelly</strong>
+              <span>Dublin 16</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"GTR rewired our entire house. The work was immaculate — minimal disruption, everything was tidied up afterwards, and we had our Safe Electric certificate within days. Brilliant service."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SC</div>
+            <div>
+              <strong>S. Connolly</strong>
+              <span>Sandyford, Dublin 18</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Had LED downlights and a new fuse board installed. The house looks completely transformed and our electricity bill dropped noticeably. Very professional from quote to finish."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">PB</div>
+            <div>
+              <strong>P. Burke</strong>
+              <span>Shankill, Dublin 18</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── EMERGENCY CTA ─────────────────────────────────────────────────── -->
+  <section id="emergency-cta">
+    <div class="container">
+      <div class="emergency-inner">
+        <div class="emergency-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          24/7 Emergency Service
+        </div>
+        <h2>Electrical Emergency in Dublin?</h2>
+        <p>Don't wait. Our certified electricians are on call around the clock for urgent electrical issues across Dublin and South Dublin.</p>
+        <a href="tel:0863631384" class="btn btn-emergency">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          Call 086 363 1384 Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CONTACT ────────────────────────────────────────────────────────── -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-label">Get In Touch</div>
+      <h2 class="section-heading">Request a <span class="accent">Free Quote</span></h2>
+      <p class="section-sub">Tell us about your project and we'll respond with an obligation-free quote. No pressure, no hidden costs.</p>
+
+      <div class="contact-inner">
+        <div class="contact-form-wrapper">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-name">Your Name</label>
+                <input type="text" id="c-name" name="name" placeholder="John Murphy" required />
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone Number</label>
+                <input type="tel" id="c-phone" name="phone" placeholder="087 000 0000" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="c-email">Email Address</label>
+              <input type="email" id="c-email" name="email" placeholder="john@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="c-service">Service Required</label>
+              <select id="c-service" name="service">
+                <option value="">Select a service...</option>
+                <option>Emergency Call-Out</option>
+                <option>House Rewiring</option>
+                <option>LED Downlight Installation</option>
+                <option>Fuse Board Replacement</option>
+                <option>Electric Shower Installation</option>
+                <option>Security Lighting / CCTV</option>
+                <option>Extension / Attic Conversion</option>
+                <option>PAT Testing</option>
+                <option>Sockets, Lights &amp; Small Jobs</option>
+                <option>Other / General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="c-message">Tell Us More</label>
+              <textarea id="c-message" name="message" rows="4" placeholder="Briefly describe what you need..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Send Enquiry</button>
+          </form>
+        </div>
+
+        <div class="contact-info">
+          <div class="info-card">
+            <div class="info-item">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>Phone</strong>
+                <a href="tel:0863631384">086 363 1384</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Email</strong>
+                <a href="mailto:info@gtrelectrical.com">info@gtrelectrical.com</a>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <strong>Location</strong>
+                <span>Sandyford, Dublin 18</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <div class="info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <strong>Hours</strong>
+                <span>Mon – Sat &amp; 24/7 Emergency</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-area-card">
+            <h4>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Service Area
+            </h4>
+            <p>Serving all of Dublin and South Dublin, including:</p>
+            <div class="area-tags">
+              <span>Dublin 16</span>
+              <span>Dublin 17</span>
+              <span>Dublin 18</span>
+              <span>Sandyford</span>
+              <span>Shankill</span>
+              <span>South Dublin</span>
+              <span>& surrounding areas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────────────── -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <img src="assets/logo/logo.png" alt="GTR Electrical" class="footer-logo"
+            onerror="this.style.display='none';document.getElementById('footer-logo-text').style.display='block'" />
+          <span id="footer-logo-text" class="footer-logo-text" style="display:none">GTR Electrical</span>
+          <p>Dublin's most trusted electrician since 1999. Safe Electric certified, award-winning, and available 24/7 for emergencies.</p>
+          <div class="footer-badges">
+            <span class="f-badge">Safe Electric</span>
+            <span class="f-badge">Est. 1999</span>
+            <span class="f-badge">Award 2022</span>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Services</h5>
+          <ul>
+            <li><a href="#services">Emergency Call-Out</a></li>
+            <li><a href="#services">House Rewiring</a></li>
+            <li><a href="#services">LED Downlights</a></li>
+            <li><a href="#services">Fuse Board Replacement</a></li>
+            <li><a href="#services">Security Lighting &amp; CCTV</a></li>
+            <li><a href="#services">PAT Testing</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h5>Contact</h5>
+          <p><a href="tel:0863631384">086 363 1384</a></p>
+          <p><a href="mailto:info@gtrelectrical.com">info@gtrelectrical.com</a></p>
+          <p>Sandyford, Dublin 18</p>
+          <a href="#contact" class="btn btn-primary footer-cta">Get a Free Quote</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 GTR Electrical. All rights reserved. | Sandyford, Dublin 18</p>
+        <p>Safe Electric Registered Contractor | Fully Insured</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/app.js" type="module"></script>
+</body>
+</html>
