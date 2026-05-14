@@ -85,6 +85,45 @@ document.querySelectorAll('.count').forEach(el => {
   });
 });
 
+// ── Award badge: remove white background via canvas ───────────────
+function removeWhiteBg(img) {
+  // Wait for image to be loaded
+  const process = () => {
+    const canvas  = document.createElement('canvas');
+    const ctx     = canvas.getContext('2d');
+    canvas.width  = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    ctx.drawImage(img, 0, 0);
+
+    try {
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imageData.data;
+
+      for (let i = 0; i < d.length; i += 4) {
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const brightness = (r + g + b) / 3;
+        // Smoothly fade pixels from 210-255 brightness (near-white → pure white)
+        if (brightness > 210) {
+          d[i + 3] = Math.round(((255 - brightness) / (255 - 210)) * 255);
+        }
+      }
+
+      ctx.putImageData(imageData, 0, 0);
+      img.src = canvas.toDataURL('image/png');
+    } catch (e) {
+      // CORS or tainted canvas — silently skip
+    }
+  };
+
+  if (img.complete && img.naturalWidth) {
+    process();
+  } else {
+    img.addEventListener('load', process);
+  }
+}
+
+document.querySelectorAll('.award-badge-img, .stat-award-img').forEach(removeWhiteBg);
+
 // ── Mobile nav ────────────────────────────────────────────────────
 const toggle    = document.querySelector('.nav-toggle');
 const mobileNav = document.getElementById('navMobile');
