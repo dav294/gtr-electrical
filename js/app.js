@@ -1,13 +1,17 @@
-// ── Lenis smooth scroll ───────────────────────────────────────────
-const lenis = new Lenis({ lerp: 0.08, duration: 0.8 });
-
-lenis.on('scroll', ScrollTrigger.update);
-
-gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-gsap.ticker.lagSmoothing(0);
-
 // ── GSAP plugin registration ──────────────────────────────────────
 gsap.registerPlugin(ScrollTrigger);
+
+// ── Lenis smooth scroll (matches Rainey pattern) ──────────────────
+const lenis = new Lenis({
+  duration: 1.2,
+  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+  smoothWheel: true,
+  syncTouch: false,
+});
+
+lenis.on('scroll', ScrollTrigger.update);
+gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+gsap.ticker.lagSmoothing(0);
 
 // ── Nav: scroll state ─────────────────────────────────────────────
 const navbar = document.getElementById('navbar');
