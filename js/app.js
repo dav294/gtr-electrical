@@ -1,136 +1,81 @@
-// ── GSAP plugin registration ──────────────────────────────────────
+// ── GTR Electrical — app.js ───────────────────────────────────────
+// Native scroll. No Lenis. Simple GSAP fade-ins only.
+
 gsap.registerPlugin(ScrollTrigger);
 
-// ── Lenis smooth scroll (matches Rainey pattern) ──────────────────
-const lenis = new Lenis({
-  duration: 1.2,
-  easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-  smoothWheel: true,
-  syncTouch: false,
-});
-
-lenis.on('scroll', ScrollTrigger.update);
-gsap.ticker.add((time) => { lenis.raf(time * 1000); });
-gsap.ticker.lagSmoothing(0);
-
-// ── Nav: scroll state ─────────────────────────────────────────────
-const navbar = document.getElementById('navbar');
-
-ScrollTrigger.create({
-  start: 'top -60',
-  onUpdate: (self) => {
-    navbar.classList.toggle('scrolled', self.scroll() > 60);
-  },
-});
-
-// ── Nav: mobile toggle ────────────────────────────────────────────
-const toggle    = document.querySelector('.nav-toggle');
-const mobileNav = document.getElementById('navMobile');
-
-toggle.addEventListener('click', () => {
-  toggle.classList.toggle('active');
-  mobileNav.classList.toggle('open');
-});
-
-document.querySelectorAll('.nav-mobile a').forEach((link) => {
-  link.addEventListener('click', () => {
-    toggle.classList.remove('active');
-    mobileNav.classList.remove('open');
-  });
-});
-
-// ── Smooth anchor scroll with Lenis ──────────────────────────────
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    const target = document.querySelector(anchor.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      lenis.scrollTo(target, { offset: -80, duration: 1.4 });
-    }
-  });
-});
+// ── Nav: solid on scroll ──────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
 
 // ── Hero entrance ─────────────────────────────────────────────────
-const heroTl = gsap.timeline({ delay: 0.25 });
+gsap.from('.hero-award', { opacity: 0, y: 12, duration: 0.5, delay: 0.2, ease: 'power2.out' });
 
-heroTl
-  .from('.hero-badges .badge', {
-    opacity: 0,
-    y: 18,
-    duration: 0.55,
-    stagger: 0.08,
-    ease: 'power2.out',
-  })
-  .from(
-    '.hero-heading .line',
-    {
-      yPercent: 115,
-      duration: 0.95,
-      ease: 'power4.out',
-      stagger: 0.13,
-    },
-    '-=0.25'
-  )
-  .from(
-    '.hero-sub',
-    { opacity: 0, y: 22, duration: 0.7, ease: 'power2.out' },
-    '-=0.45'
-  )
-  .from(
-    '.hero-ctas > *',
-    { opacity: 0, y: 18, duration: 0.6, stagger: 0.12, ease: 'power2.out' },
-    '-=0.35'
-  );
-
-// ── Problem section ───────────────────────────────────────────────
-gsap.from('#problem .section-label', {
-  scrollTrigger: { trigger: '#problem', start: 'top 82%' },
-  opacity: 0, x: -28, duration: 0.6, ease: 'power2.out',
+gsap.from('.hero-badges .badge', {
+  opacity: 0, y: 12, duration: 0.45, stagger: 0.08, delay: 0.35, ease: 'power2.out'
 });
 
-gsap.from('#problem .section-heading, #problem .section-sub', {
-  scrollTrigger: { trigger: '#problem', start: 'top 78%' },
-  opacity: 0, y: 36, duration: 0.75, stagger: 0.1, ease: 'power3.out',
+gsap.from('.hero-heading .line', {
+  opacity: 0, y: 20, duration: 0.55, stagger: 0.1, delay: 0.55, ease: 'power2.out'
 });
 
-gsap.from('.problem-card', {
-  scrollTrigger: { trigger: '.problem-grid', start: 'top 82%' },
-  opacity: 0, y: 55, duration: 0.65, stagger: 0.1, ease: 'power3.out',
+gsap.from('.hero-sub', { opacity: 0, y: 12, duration: 0.45, delay: 0.85, ease: 'power2.out' });
+
+gsap.from('.hero-ctas > *', {
+  opacity: 0, y: 12, duration: 0.4, stagger: 0.1, delay: 1, ease: 'power2.out'
 });
 
-// ── Solution bridge ───────────────────────────────────────────────
-const bridgeTl = gsap.timeline({
-  scrollTrigger: { trigger: '#solution-bridge', start: 'top 72%' },
+// ── Generic scroll fade-up ────────────────────────────────────────
+const fadeTargets = [
+  '.section-label',
+  '.section-heading',
+  '.section-sub',
+  '.problem-card',
+  '.bridge-text > *',
+  '.bridge-visual',
+  '.service-card',
+  '.why-left > *',
+  '.why-item',
+  '.testimonial-card',
+  '.emergency-badge',
+  '#emergency-cta h2',
+  '#emergency-cta p',
+  '.btn-emergency',
+  '.contact-form-wrapper',
+  '.contact-info',
+];
+
+fadeTargets.forEach(selector => {
+  document.querySelectorAll(selector).forEach(el => {
+    gsap.from(el, {
+      scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+      opacity: 0,
+      y: 18,
+      duration: 0.5,
+      ease: 'power2.out',
+    });
+  });
 });
 
-bridgeTl
-  .from('.bridge-text .section-label', { opacity: 0, x: -24, duration: 0.55 })
-  .from('.bridge-text h2',             { opacity: 0, y: 30,  duration: 0.65, ease: 'power3.out' }, '-=0.3')
-  .from('.bridge-text p',              { opacity: 0, y: 20,  duration: 0.55 }, '-=0.35')
-  .from('.bridge-point',               { opacity: 0, x: -20, duration: 0.5, stagger: 0.09 }, '-=0.3')
-  .from('.bridge-text .btn',           { opacity: 0, y: 16,  duration: 0.5 }, '-=0.2');
-
-gsap.from('.bridge-visual', {
-  scrollTrigger: { trigger: '#solution-bridge', start: 'top 72%' },
-  opacity: 0, scale: 0.65, duration: 1.1, ease: 'elastic.out(1, 0.55)',
+// ── Stat items ────────────────────────────────────────────────────
+document.querySelectorAll('.stat-item').forEach((el, i) => {
+  gsap.from(el, {
+    scrollTrigger: { trigger: '#stats', start: 'top 85%', once: true },
+    opacity: 0, y: 16, duration: 0.45, delay: i * 0.08, ease: 'power2.out',
+  });
 });
 
-// ── Stats ─────────────────────────────────────────────────────────
-gsap.from('.stat-item', {
-  scrollTrigger: { trigger: '#stats', start: 'top 80%' },
-  opacity: 0, y: 30, duration: 0.6, stagger: 0.1, ease: 'power2.out',
-});
-
-document.querySelectorAll('.count').forEach((el) => {
+// ── Count-up ──────────────────────────────────────────────────────
+document.querySelectorAll('.count').forEach(el => {
   const target = +el.dataset.target;
   ScrollTrigger.create({
     trigger: '#stats',
-    start: 'top 80%',
+    start: 'top 85%',
     once: true,
     onEnter: () => {
       gsap.to({ val: 0 }, {
         val: target,
-        duration: 2,
+        duration: 1.8,
         ease: 'power2.out',
         onUpdate: function () {
           el.textContent = Math.round(this.targets()[0].val);
@@ -140,88 +85,46 @@ document.querySelectorAll('.count').forEach((el) => {
   });
 });
 
-// ── Services ──────────────────────────────────────────────────────
-gsap.from('#services .section-label, #services .section-heading, #services .section-sub', {
-  scrollTrigger: { trigger: '#services', start: 'top 80%' },
-  opacity: 0, y: 30, duration: 0.7, stagger: 0.1, ease: 'power2.out',
+// ── Mobile nav ────────────────────────────────────────────────────
+const toggle    = document.querySelector('.nav-toggle');
+const mobileNav = document.getElementById('navMobile');
+
+toggle.addEventListener('click', () => {
+  toggle.classList.toggle('active');
+  mobileNav.classList.toggle('open');
 });
 
-gsap.from('.service-card', {
-  scrollTrigger: { trigger: '.services-grid', start: 'top 82%' },
-  opacity: 0,
-  y: 65,
-  scale: 0.96,
-  duration: 0.6,
-  stagger: { amount: 0.8, from: 'start' },
-  ease: 'power3.out',
+document.querySelectorAll('.nav-mobile a').forEach(link => {
+  link.addEventListener('click', () => {
+    toggle.classList.remove('active');
+    mobileNav.classList.remove('open');
+  });
 });
 
-// ── Why GTR ───────────────────────────────────────────────────────
-gsap.from('.why-left > *', {
-  scrollTrigger: { trigger: '#about', start: 'top 72%' },
-  opacity: 0, x: -45, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+// ── Anchor scroll (native smooth) ────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', e => {
+    const target = document.querySelector(anchor.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const top = target.getBoundingClientRect().top + window.scrollY - 80;
+    window.scrollTo({ top, behavior: 'smooth' });
+  });
 });
 
-gsap.from('.why-item', {
-  scrollTrigger: { trigger: '.why-right', start: 'top 82%' },
-  opacity: 0, x: 45, duration: 0.65, stagger: 0.1, ease: 'power3.out',
-});
-
-// ── Testimonials ──────────────────────────────────────────────────
-gsap.from('#testimonials .section-label, #testimonials .section-heading', {
-  scrollTrigger: { trigger: '#testimonials', start: 'top 80%' },
-  opacity: 0, y: 30, duration: 0.7, stagger: 0.1, ease: 'power2.out',
-});
-
-gsap.from('.testimonial-card', {
-  scrollTrigger: { trigger: '.testimonials-grid', start: 'top 82%' },
-  opacity: 0, x: 55, duration: 0.7, stagger: 0.14, ease: 'power3.out',
-});
-
-// ── Emergency CTA ─────────────────────────────────────────────────
-gsap.from('.emergency-badge', {
-  scrollTrigger: { trigger: '#emergency-cta', start: 'top 80%' },
-  opacity: 0, scale: 0.85, duration: 0.6, ease: 'back.out(1.5)',
-});
-
-gsap.from('#emergency-cta h2, #emergency-cta p, .btn-emergency', {
-  scrollTrigger: { trigger: '#emergency-cta', start: 'top 78%' },
-  opacity: 0, y: 30, duration: 0.65, stagger: 0.12, ease: 'power3.out',
-});
-
-// ── Contact ───────────────────────────────────────────────────────
-gsap.from('#contact .section-label, #contact .section-heading, #contact .section-sub', {
-  scrollTrigger: { trigger: '#contact', start: 'top 80%' },
-  opacity: 0, y: 30, duration: 0.7, stagger: 0.1, ease: 'power2.out',
-});
-
-gsap.from('.contact-form-wrapper', {
-  scrollTrigger: { trigger: '.contact-inner', start: 'top 80%' },
-  opacity: 0, y: 45, duration: 0.8, ease: 'power3.out',
-});
-
-gsap.from('.contact-info', {
-  scrollTrigger: { trigger: '.contact-inner', start: 'top 80%' },
-  opacity: 0, y: 45, duration: 0.8, delay: 0.15, ease: 'power3.out',
-});
-
-// ── Contact form submit feedback ──────────────────────────────────
-const form      = document.getElementById('contactForm');
-const submitBtn = document.getElementById('submitBtn');
-
-form.addEventListener('submit', (e) => {
+// ── Contact form ──────────────────────────────────────────────────
+document.getElementById('contactForm').addEventListener('submit', e => {
   e.preventDefault();
-
-  submitBtn.textContent = 'Enquiry Sent!';
-  submitBtn.style.background    = '#22c55e';
-  submitBtn.style.borderColor   = '#22c55e';
-  submitBtn.disabled            = true;
-
+  const btn = document.getElementById('submitBtn');
+  btn.textContent  = 'Enquiry Sent!';
+  btn.style.background   = '#22c55e';
+  btn.style.borderColor  = '#22c55e';
+  btn.disabled           = true;
   setTimeout(() => {
-    submitBtn.textContent        = 'Send Enquiry';
-    submitBtn.style.background   = '';
-    submitBtn.style.borderColor  = '';
-    submitBtn.disabled           = false;
-    form.reset();
+    btn.textContent        = 'Send Enquiry';
+    btn.style.background   = '';
+    btn.style.borderColor  = '';
+    btn.disabled           = false;
+    e.target.reset();
   }, 3500);
 });

@@ -28,8 +28,6 @@ html, body, section, nav, footer, header, main {
   overflow-x: hidden;
 }
 
-html { scroll-behavior: smooth; }
-
 body {
   font-family: var(--font-body);
   background: var(--black);
